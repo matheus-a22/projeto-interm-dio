@@ -1,0 +1,26 @@
+div.main {
+    background-image: url("site_limpo.png");
+    background-size: 64em;
+    background-repeat: no-repeat;
+    background-position: top left;
+    height: 46em;
+    width: 64em;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+div.conteudo {
+    padding-top: 13em;
+    margin-left: 3em;
+    width: 32em;
+    height: 26em;
+}
+
+div.avatar {
+    text-align: center;
+  margin-top: 5.5em;
+}
+.shark {
+    width: 7em;
+    
+}
