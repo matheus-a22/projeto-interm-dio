@@ -1,0 +1,59 @@
+<html>
+<head>
+  <title>Calculadora</title>
+</head>
+<body>
+
+  <h3>Calculadora</h3>
+
+  <input type="text" id="num1" placeholder="Número 1">
+
+  <button onclick="escolher('+')" id="somar">+</button>
+  <button onclick="escolher('-')" id="sub">-</button>
+  <button onclick="escolher('*')" id="mul">×</button>
+  <button onclick="escolher('/')" id="div">÷</button>
+
+  <input type="text" id="num2" placeholder="Número 2">
+
+  <button onclick="calcular()">=</button>
+
+  <input type="text" id="resultado" placeholder="Resultado" disabled>
+
+  <script>
+    let operador = '';
+
+    function escolher(op) {
+      operador = op;
+
+      document.getElementById("somar").style.color = "black"
+      document.getElementById("sub").style.color = "black"
+      document.getElementById("mul").style.color = "black"
+      document.getElementById("div").style.color = "black"
+
+
+      let b
+      if (operador === '+') b = document.getElementById("somar")
+      if (operador === '-') b = document.getElementById("sub")
+      if (operador === '*') b = document.getElementById("mul")
+      if (operador === '/') b = document.getElementById("div")
+
+      b.style.color = "red";
+    }
+
+    function calcular() {
+      let a = parseFloat(document.getElementById('num1').value);
+      let b = parseFloat(document.getElementById('num2').value);
+      let r = 0;
+
+      if (operador === '+') r = a + b;
+      if (operador === '-') r = a - b;
+      if (operador === '*') r = a * b;
+      if (operador === '/') r = b !== 0 ? a / b : 'Erro';
+
+      document.getElementById('resultado').value = r;
+    }
+
+  </script>
+
+</body>
+</html>

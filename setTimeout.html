@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h1>Lucky you</h1>
+<button id="btnTryLuck" onclick="tryLuck()">Try my Luck</button>
+<button onclick="stop()">STOP!</button>
+
+<p>
+    <span id="dn1" class="bignumber"></span>
+    <span id="dn2" class="bignumber"></span>
+    <span id="dn3" class="bignumber"></span>
+</p>
+
+<p id="msg"></p>
+
+
+<script>
+    const dn1 = document.getElementById('dn1')
+    const dn2 = document.getElementById('dn2')
+    const dn3 = document.getElementById('dn3')
+    const msg = document.getElementById('msg')
+    const btnTryLuck = document.getElementById('btnTryLuck')
+    let myTimer
+    let timeout = 0
+    let n1
+    let n2
+    let n3
+
+    function tryLuck() {
+        msg.innerHTML = ""
+        btnTryLuck.disabled = true
+        n1 = Math.round(Math.random() * 9)
+        n2 = Math.round(Math.random() * 9)
+        n3 = Math.round(Math.random() * 9)
+        dn1.innerHTML = n1
+        dn2.innerHTML = n2
+        dn3.innerHTML = n3
+        timeout = timeout + 25
+        if ( timeout < 300) {
+            myTimer = setTimeout(tryLuck, timeout)
+        } else {
+            stop()
+        }
+    }
+    
+    function stop() {
+        btnTryLuck.disabled = false
+        clearTimeout(myTimer)
+        timeout = 0
+        if (n1 === n2 === n3) {
+            msg.innerHTML = "ganhou"
+        } else {
+            msg.innerHTML = "perdeu"
+        }
+    }
+
+    
+</script>
+
+<style>
+    .bignumber {
+        font-family: 'digital-clock-font';
+        font-size: xx-large;
+        letter-spacing: 1em;
+    }
+    @font-face{
+        font-family: 'digital-clock-font';
+        src: url('digital-7-mono.ttf');
+    }
+</style>
+
+</body>
+</html>

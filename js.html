@@ -1,0 +1,33 @@
+<html>
+
+<head>
+    <title>Exemplo 01 JS</title>
+</head>
+
+<body>
+    <h1 id="titulo">Exemplo JS 01</h1>
+    <p>Clica no botão abaixo para brincar</p>
+    <button onclick="window.location.href='https://www.google.com/search?client=firefox-b-d&hs=nQlU&sca_esv=e0785601cdc404a2&udm=2&fbs=ADc_l-acAb_3MMOAUx0zmbUpgBqRiigBgL2I_pgQa-94zvB056c48xxqnjihmYfVbQXbEmrwECRtx-5g_o9XdUDgCCxm04HYkDSM801IpHErpqG8kkP7deF3VlEahYXRj8IBu6ZWeC64-xU-g74YcfECZC8pKfvn7oSk3lPWuSiMLP32--n7M7sYWHwh3dwH7c8fiCCxYzi8Kphz6itQneC6R4WXXplOgQ&q=pipocas&sa=X&ved=2ahUKEwiCxu6-ufqSAxXSh_0HHZQjE_4QtKgLegQIFBAB&biw=305&bih=724&dpr=1.25'">link</button>
+    <br />
+    <button onclick="tituloAzul()">
+        Azul
+    </button>
+
+    <style>
+        h1 {
+            color: aqua
+        }
+    </style>
+
+    <script>
+        function tituloVermelho() {
+            document.getElementById("titulo").style.color = "red";
+        }
+        function tituloAzul() {
+            document.getElementById("titulo").style.color = "blue";
+        }
+    </script>
+
+</body>
+
+</html>

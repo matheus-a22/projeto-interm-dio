@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Jogo da adivinhação</title>
+</head>
+
+<body>
+
+    <h2> jogo da sorte </h2>
+    <input type="number" name="adivinha" id="adivinha" min="0" max="100" onchange="verificar()"/>
+    <button onclick="verificar()">OK</button>
+    <button onclick="window.location.reload()">Reset</button>
+    <p id="resposta"> </p>
+    
+    <div>
+        <img src="maior.png" id="maior"/>
+        <img src="igual.gif" id="igual"/>
+        <img src="menor.png" id="menor"/>
+
+    </div>
+
+    <script>
+        let n_sorte = Math.round(Math.random() * 100)
+        let adivinha = document.getElementById('adivinha')
+        adivinha.value = ''
+        let maior = document.getElementById('maior')
+        let igual = document.getElementById('igual')
+        let menor = document.getElementById('menor')
+        let audio = new Audio('savepoint.mp3')
+        audio.loop = false
+        
+        let iadivinha = document.getElementById('adivinha')
+        let presposta = document.getElementById('resposta')
+
+        function verificar() {
+            if (n_sorte == iadivinha.value) {
+                
+                document.getElementById("igual").style.display = "block"
+                audio.play()
+                 
+                document.getElementById("maior").style.display = "none"
+                audio.pause()
+                
+                document.getElementById("menor").style.display = "none"
+                audio.pause()
+            } else if (n_sorte > iadivinha.value) {
+                
+                document.getElementById("maior").style.display = "block"
+                audio.pause()
+               
+                document.getElementById("menor").style.display = "none"
+               
+                document.getElementById("igual").style.display = "none"
+                audio.pause()
+
+            } else {
+                
+                document.getElementById("menor").style.display = "block"
+                 
+                document.getElementById("igual").style.display = "none"
+                
+                document.getElementById("maior").style.display = "none"
+                audio.pause()
+            }
+        }
+
+    </script>
+    <style>
+        img {
+            display: none;
+        }
+    </style>
+
+    
+
+</body>
+
+</html>
